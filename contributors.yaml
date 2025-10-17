@@ -1,0 +1,100 @@
+# YAML 1.2
+---
+contributors:
+  -
+    family-names: Adorf
+    given-names: "Carl Simon"
+    affiliation: "University of Michigan"
+    orcid: "https://orcid.org/0000-0003-4962-2495"
+  -
+    family-names: Ramasubramani
+    given-names: Vyas
+    affiliation: "University of Michigan"
+    orcid: "https://orcid.org/0000-0001-5181-9532"
+  -
+    family-names: Dice
+    given-names: "Bradley D."
+    affiliation: "University of Michigan"
+    orcid: "https://orcid.org/0000-0002-9983-0770"
+  -
+    family-names: Henry
+    given-names: Mike
+    affiliation: "Boise State University"
+    orcid: "https://orcid.org/0000-0002-3870-9993"
+  -
+    family-names: Dodd
+    given-names: "Paul M."
+    affiliation: "University of Michigan"
+  -
+    family-names: Glotzer
+    given-names: "Sharon C."
+    affiliation: "University of Michigan"
+    orcid: "https://orcid.org/0000-0002-7197-0085"
+  -
+    family-names: Swerdlow
+    given-names: Benjamin
+    affiliation: "University of Michigan"
+    orcid: "https://orcid.org/0000-0001-6240-1430"
+  -
+    family-names: Anderson
+    given-names: "Joshua A."
+    affiliation: "University of Michigan"
+  -
+    family-names: Glaser
+    given-names: Jens
+    affiliation: "University of Michigan"
+    orcid: "https://orcid.org/0000-0003-1852-3849"
+  -
+    family-names: Moore
+    given-names: "Timothy C."
+    affiliation: "University of Michigan"
+    orcid: "https://orcid.org/0000-0002-5709-7259"
+  -
+    family-names: Cersonsky
+    given-names: Rose
+    affiliation: "University of Michigan"
+    orcid: "http://orcid.org/0000-0003-4515-3441"
+  -
+    family-names: Zhou
+    given-names: Yuan
+    affiliation: "University of Michigan"
+  -
+    family-names: Thompson
+    given-names: "Matthew  W."
+    affiliation: "Vanderbilt University"
+    orcid: "https://orcid.org/0000-0002-1460-3983"
+  -
+    family-names: Moran
+    given-names: Shannon
+    affiliation: "University of Michigan"
+    orcid: "https://orcid.org/0000-0002-3579-3149"
+  -
+    family-names: Melle
+    given-names: Yannah
+    affiliation: "University of Michigan"
+  -
+    family-names: Zhou
+    given-names: Pengji
+    affiliation: "University of Michigan"
+    orcid: "https://orcid.org/0000-0002-1409-9633"
+  -
+    family-names: Justin
+    given-names: Gilmer
+    affiliation: "Vanderbilt University"
+    orcid: "https://orcid.org/0000-0002-6915-5591"
+  -
+    family-names: Travitz
+    given-names: Alyssa
+    affiliation: "University of Michigan"
+    orcid: "https://orcid.org/0000-0001-5953-8807"
+  -
+    family-names: Kerr
+    given-names: Corwin
+    affiliation: "University of Michigan"
+    orcid: "https://orcid.org/0000-0003-0776-2596"
+  -
+    family-names: Butler
+    given-naes: Brandon
+    affiliation: "University of Michigan"
+    orcid: "https://orcid.org/0000-0001-7739-7796"
+...

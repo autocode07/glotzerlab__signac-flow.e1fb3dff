@@ -391,9 +391,6 @@ class FlowOperation(object):
         self._prereqs = [FlowCondition(cond) for cond in pre]
         self._postconds = [FlowCondition(cond) for cond in post]
 
-    def __str__(self):
-        return "{type}(cmd='{cmd}')".format(type=type(self).__name__, cmd=self._cmd)
-
     def eligible(self, job):
         "Eligible, when all pre-conditions are true and at least one post-condition is false."
         pre = all(cond(job) for cond in self._prereqs)

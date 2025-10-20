@@ -380,6 +380,21 @@ class FlowOperation(object):
         :class:`dict`
     """
 
+    def __call__(self, job=None):
+        if callable(self._cmd):
+            return self._cmd(job).format(job=job)
+        else:
+            return self._cmd.format(job=job)
+
+    def eligible(self, job):
+        "Eligible, when all pre-conditions are true and at least one post-condition is false."
+        pre = all(cond(job) for cond in self._prereqs)
+        if pre and len(self._postconds):
+            post = any(not cond(job) for cond in self._postconds)
+        else:
+            post = True
+        return pre and post
+
     def __init__(self, cmd, pre=None, post=None, directives=None):
         if pre is None:
             pre = []
@@ -394,27 +409,12 @@ class FlowOperation(object):
     def __str__(self):
         return "{type}(cmd='{cmd}')".format(type=type(self).__name__, cmd=self._cmd)
 
-    def eligible(self, job):
-        "Eligible, when all pre-conditions are true and at least one post-condition is false."
-        pre = all(cond(job) for cond in self._prereqs)
-        if pre and len(self._postconds):
-            post = any(not cond(job) for cond in self._postconds)
-        else:
-            post = True
-        return pre and post
-
     def complete(self, job):
         "True when all post-conditions are met."
         if len(self._postconds):
             return all(cond(job) for cond in self._postconds)
         else:
             return False
-
-    def __call__(self, job=None):
-        if callable(self._cmd):
-            return self._cmd(job).format(job=job)
-        else:
-            return self._cmd.format(job=job)
 
 
 def _create_all_metacondition(condition_dict, *other_funcs):

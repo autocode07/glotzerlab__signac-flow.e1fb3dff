@@ -2007,9 +2007,9 @@ class FlowProject(signac.contrib.Project, metaclass=_FlowProjectClass):
                     "the template script, including: {}".format(
                         ', '.join(sorted(keys_unused))))
             if pretend:
-                print(script)
-            else:
                 return env.submit(_id=_id, script=script, flags=flags, **kwargs)
+            else:
+                print(script)
 
     def submit(self, bundle_size=1, jobs=None, names=None, num=None, parallel=False,
                force=False, walltime=None, env=None, **kwargs):

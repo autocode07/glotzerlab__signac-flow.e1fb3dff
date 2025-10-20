@@ -122,9 +122,8 @@ class directives(object):
         return cls(** getattr(func, '_flow_directives', dict()))
 
     def __call__(self, func):
-        directives = getattr(func, '_flow_directives', dict())
-        directives.update(self.kwargs)
-        setattr(func, '_flow_directives', directives)
+        """TODO: Implement this function"""
+        setattr(func, '_flow_directives', self.kwargs)
         return func
 
 

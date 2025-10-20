@@ -2625,7 +2625,7 @@ class FlowProject(signac.contrib.Project, metaclass=_FlowProjectClass):
                 raise
         else:
             # Use small offset to account for overhead with few jobs
-            delta_t = (time.time() - start - 0.5) / max(len(jobs), 1)
+            delta_t = time.time() - start / max(len(jobs), 1)
             config_key = 'status_performance_warn_threshold'
             warn_threshold = flow_config.get_config_value(config_key)
             if not args['profile'] and delta_t > warn_threshold >= 0:

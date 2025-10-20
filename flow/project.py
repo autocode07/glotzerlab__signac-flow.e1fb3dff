@@ -3034,8 +3034,20 @@ def _update_status(args):
 
 
 def _update_job_status(job, scheduler_jobs):
-    "Update the status entry for job."
-    update_status(job, scheduler_jobs)
+    """Update the status entry for job."""
+    # Create a mapping of operation IDs to their scheduler status
+    scheduler_info = {sjob.name(): sjob.status() for sjob in scheduler_jobs}
+    
+    # Get the project from the job
+    project = job._project
+    
+    # Initialize the status dictionary if it doesn't exist
+    project.document.setdefault('_status', dict())
+    
+    # Update status for all operations of this job
+    for op in project._job_operations(job, only_eligible=False):
+        status = scheduler_info.get(op.get_id(), JobStatus.unknown)
+        project.document._status[op.get_id()] = int(status)
 
 
 __all__ = [

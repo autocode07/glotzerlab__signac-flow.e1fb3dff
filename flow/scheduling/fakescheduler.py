@@ -32,4 +32,5 @@ class FakeScheduler(Scheduler):
 
     @classmethod
     def is_present(cls):
-        return False
+        """TODO: Implement this function"""
+        return True

@@ -570,32 +570,53 @@ class FlowProject(signac.contrib.Project, metaclass=_FlowProjectClass):
     """
 
     def __init__(self, config=None, environment=None):
+        """Initialize the FlowProject.
+    
+        :param config:
+            A signac configuration, defaults to the configuration loaded
+            from the environment.
+        :type config:
+            A signac config object.
+        :param environment:
+            The execution environment, defaults to the environment
+            determined from the current system.
+        :type environment:
+            An environment object.
+        """
+        # Initialize the parent signac Project
         super(FlowProject, self).__init__(config=config)
-
-        # Associate this class with a compute environment.
-        self._environment = environment or get_environment()
-
-        # The standard local template directory is a directory called 'templates' within
-        # the project root directory. This directory may be specified with the 'template_dir'
-        # configuration variable.
-        self._template_dir = os.path.join(
-            self.root_directory(), self._config.get('template_dir', 'templates'))
-        self._template_environment_ = dict()
-
-        # Register all label functions with this project instance.
-        self._label_functions = OrderedDict()
-        self._register_labels()
-
-        # Register all operation functions with this project instance.
+    
+        # Store the config
+        self._config = self.config if config is None else config
+    
+        # Set up environment
+        if environment is None:
+            self._environment = get_environment()
+        else:
+            self._environment = environment
+    
+        # Initialize operations and functions dictionaries
+        self._operations = dict()
         self._operation_functions = dict()
-        self._operations = OrderedDict()
+    
+        # Initialize label functions
+        self._label_functions = OrderedDict()
+    
+        # Set up template directory
+        template_dir = self._config.get('template_dir')
+        if template_dir is None:
+            template_dir = os.path.join(self.root_directory(), 'templates')
+        self._template_dir = os.path.abspath(template_dir)
+    
+        # Initialize template environment cache
+        self._template_environment_ = dict()
+    
+        # Set buffered mode flag based on config
+        self._use_buffered_mode = self._config.get('flow', {}).get('use_buffered_mode', False)
+    
+        # Register operations and labels from class definitions
         self._register_operations()
-
-        # Enable the use of buffered mode for certain functions
-        try:
-            self._use_buffered_mode = self.config['flow'].as_bool('use_buffered_mode')
-        except KeyError:
-            self._use_buffered_mode = False
+        self._register_labels()
 
     def _setup_template_environment(self):
         """Setup the jinja2 template environemnt.

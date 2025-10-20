@@ -315,8 +315,6 @@ class FlowCondition(object):
         self._callback = callback
 
     def __call__(self, job):
-        if self._callback is None:
-            return True
         return self._callback(job)
 
     def __hash__(self):
